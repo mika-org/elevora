@@ -17,18 +17,36 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Elevore - Digital Business Solutions",
+  title: {
+    default: "Elevore - Digital Business Solutions",
+    template: "%s — Elevore",
+  },
   description:
-    "Elevore membantu bisnis, event, dan brand berkembang melalui solusi web development, desain UI/UX, dan dashboard admin yang andal.",
+    "Elevore bantu bisnis maupun UMKM kamu naik level lewat website, aplikasi & automasi custom. Ngobrol dulu aja soal bisnismu, urusan digitalisasi kami yang akan urus",
   keywords: [
-    "Web Agency",
-    "Web Development Indonesia",
-    "Landing Page Murah",
-    "Dashboard Admin Custom",
-    "Sistem Registrasi Sekolah",
-    "Aplikasi Kasir POS",
     "Elevore",
-    "NextJS Tailwind v4",
+    "Elevore Indonesia",
+    "Elevore Digital",
+    "Elevore Digital Business Solutions",
+    "Elevore ID",
+    "Elevora",
+    "Digital Business Solutions",
+    "Jasa Pembuatan Website",
+    "Jasa Pembuatan Website Bisnis",
+    "Jasa Website UMKM",
+    "Jasa Pembuatan Toko Online",
+    "Jasa Website Company Profile",
+    "Jasa Landing Page Profesional",
+    "Jasa Pembuatan Dashboard Admin",
+    "Aplikasi Kasir POS",
+    "Sistem Manajemen Stok",
+    "Sistem Pesanan Online",
+    "Software Bisnis Custom",
+    "Otomasi Bisnis WhatsApp",
+    "Web Development Indonesia",
+    "Web Agency Jakarta",
+    "Jasa Web Developer Profesional",
+    "Solusi Digital UMKM",
   ],
   authors: [{ name: "Elevore Team" }],
   creator: "Elevore",
@@ -43,7 +61,7 @@ export const metadata: Metadata = {
     url: "https://elevora.com",
     title: "Elevore - Digital Business Solutions",
     description:
-      "Kami membantu bisnis, event, dan brand tampil lebih profesional lewat website, landing page, sistem registrasi, dan dashboard yang mudah digunakan.",
+      "Elevore bantu bisnis maupun UMKM kamu naik level lewat website, aplikasi & automasi custom. Ngobrol dulu aja soal bisnismu, urusan digitalisasi kami yang akan urus",
     siteName: "Elevore",
     images: [
       {
@@ -58,12 +76,19 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Elevore - Digital Business Solutions",
     description:
-      "Kami membantu bisnis, event, dan brand tampil lebih profesional lewat website, landing page, sistem registrasi, dan dashboard yang mudah digunakan.",
+      "Elevore bantu bisnis maupun UMKM kamu naik level lewat website, aplikasi & automasi custom. Ngobrol dulu aja soal bisnismu, urusan digitalisasi kami yang akan urus",
     images: ["/og-image.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   manifest: "/manifest.json",
 };
@@ -78,11 +103,16 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Elevore",
+    "alternateName": [
+      "Elevore Digital Business Solutions",
+      "Elevore Indonesia",
+      "Elevore ID",
+    ],
     "url": "https://elevora.com",
     "logo": "https://elevora.com/logo.png",
     "image": "https://elevora.com/og-image.png",
     "description":
-      "Elevore membantu bisnis, event, dan brand berkembang melalui solusi web development, strategi digital, dan teknologi yang relevan.",
+      "Elevore bantu bisnis maupun UMKM kamu naik level lewat website, aplikasi & automasi custom. Ngobrol dulu aja soal bisnismu, urusan digitalisasi kami yang akan urus",
     "telephone": "+6282134567890",
     "address": {
       "@type": "PostalAddress",
@@ -90,6 +120,19 @@ export default function RootLayout({
       "addressCountry": "ID",
     },
     "priceRange": "$$",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Indonesia",
+    },
+    "knowsAbout": [
+      "Digital Business Solutions",
+      "Web Development",
+      "Website UMKM",
+      "E-Commerce & Toko Online",
+      "Sistem Kasir POS",
+      "Dashboard Admin Custom",
+      "Otomasi Bisnis",
+    ],
   };
 
   return (
