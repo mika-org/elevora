@@ -14,9 +14,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Elevora — Web Development & Digital Growth Agency",
+  title: "Elevore - Digital Business Solutions",
   description:
-    "Elevora membantu bisnis, event, dan brand berkembang melalui solusi web development, desain UI/UX, dan dashboard admin yang andal.",
+    "Elevore membantu bisnis, event, dan brand berkembang melalui solusi web development, desain UI/UX, dan dashboard admin yang andal.",
   keywords: [
     "Web Agency",
     "Web Development Indonesia",
@@ -24,12 +24,12 @@ export const metadata: Metadata = {
     "Dashboard Admin Custom",
     "Sistem Registrasi Sekolah",
     "Aplikasi Kasir POS",
-    "Elevora",
+    "Elevore",
     "NextJS Tailwind v4",
   ],
-  authors: [{ name: "Elevora Team" }],
-  creator: "Elevora",
-  publisher: "Elevora",
+  authors: [{ name: "Elevore Team" }],
+  creator: "Elevore",
+  publisher: "Elevore",
   metadataBase: new URL("https://elevora.com"),
   alternates: {
     canonical: "/",
@@ -38,22 +38,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "https://elevora.com",
-    title: "Elevora — Web Development & Digital Growth Agency",
+    title: "Elevore - Digital Business Solutions",
     description:
       "Kami membantu bisnis, event, dan brand tampil lebih profesional lewat website, landing page, sistem registrasi, dan dashboard yang mudah digunakan.",
-    siteName: "Elevora",
+    siteName: "Elevore",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Elevora Digital Agency",
+        alt: "Elevore - Digital Business Solutions",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Elevora — Web Development & Digital Growth Agency",
+    title: "Elevore - Digital Business Solutions",
     description:
       "Kami membantu bisnis, event, dan brand tampil lebih profesional lewat website, landing page, sistem registrasi, dan dashboard yang mudah digunakan.",
     images: ["/og-image.png"],
@@ -73,12 +73,12 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Elevora",
+    "name": "Elevore",
     "url": "https://elevora.com",
     "logo": "https://elevora.com/logo.png",
     "image": "https://elevora.com/og-image.png",
     "description":
-      "Elevora membantu bisnis, event, dan brand berkembang melalui solusi web development, strategi digital, dan teknologi yang relevan.",
+      "Elevore membantu bisnis, event, dan brand berkembang melalui solusi web development, strategi digital, dan teknologi yang relevan.",
     "telephone": "+6282134567890",
     "address": {
       "@type": "PostalAddress",
