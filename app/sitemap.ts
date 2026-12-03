@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { ARTICLES } from "@/lib/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://elevora.com"; // Replace with production URL
+  const baseUrl = "https://elevore.web.id";
 
   return [
     {

@@ -51,14 +51,14 @@ export const metadata: Metadata = {
   authors: [{ name: "Elevore Team" }],
   creator: "Elevore",
   publisher: "Elevore",
-  metadataBase: new URL("https://elevora.com"),
+  metadataBase: new URL("https://elevore.web.id"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://elevora.com",
+    url: "https://elevore.web.id",
     title: "Elevore - Digital Business Solutions",
     description:
       "Elevore bantu bisnis maupun UMKM kamu naik level lewat website, aplikasi & automasi custom. Ngobrol dulu aja soal bisnismu, urusan digitalisasi kami yang akan urus",
@@ -108,9 +108,9 @@ export default function RootLayout({
       "Elevore Indonesia",
       "Elevore ID",
     ],
-    "url": "https://elevora.com",
-    "logo": "https://elevora.com/logo.png",
-    "image": "https://elevora.com/og-image.png",
+    "url": "https://elevore.web.id",
+    "logo": "https://elevore.web.id/logo.png",
+    "image": "https://elevore.web.id/og-image.png",
     "description":
       "Elevore bantu bisnis maupun UMKM kamu naik level lewat website, aplikasi & automasi custom. Ngobrol dulu aja soal bisnismu, urusan digitalisasi kami yang akan urus",
     "telephone": "+6282134567890",
