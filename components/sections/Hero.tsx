@@ -121,7 +121,7 @@ export function Hero() {
 
           <p className="mt-6 max-w-md text-base leading-relaxed text-ink-soft">
             Ceritain bisnismu apa adanya. Kami yang cari cara menyelesaikannya dengan
-            automasi.
+            website, aplikasi dan automasi.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
