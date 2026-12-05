@@ -3,9 +3,7 @@ import { Poppins } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Providers } from "./providers";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { BackToTop } from "@/components/shared/BackToTop";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 
 const GTM_ID = "GTM-NKC86WXM";
 
@@ -134,18 +132,7 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
         <Providers>
-
-          {/* Sticky Header Nav */}
-          <Navbar />
-
-          {/* Main Sections */}
-          <main className="flex-grow">{children}</main>
-
-          {/* Footer Navigation */}
-          <Footer />
-
-          {/* Back to top scroll widget */}
-          <BackToTop />
+          <SiteChrome>{children}</SiteChrome>
         </Providers>
       </body>
     </html>

@@ -8,19 +8,24 @@ import { Pricing } from "@/components/sections/Pricing";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTA } from "@/components/sections/CTA";
+import { getLandingContent } from "@/lib/landing-db";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const content = await getLandingContent();
+
   return (
     <>
       <Hero />
       <Problems />
-      <Services />
-      <HowItWorks />
-      <Portfolio />
-      <WhyUs />
-      <Pricing />
-      <Testimonials />
-      <FAQ />
+      <Services data={content.services} />
+      <HowItWorks data={content.howItWorks} />
+      <Portfolio data={content.portfolio} />
+      <WhyUs data={content.whyUs} />
+      <Pricing data={content.pricing} />
+      <Testimonials data={content.testimonials} />
+      <FAQ data={content.faq} />
       <CTA />
     </>
   );

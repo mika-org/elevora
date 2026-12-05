@@ -4,6 +4,12 @@
  */
 
 export const CATEGORIES = {
+  berita: {
+    label: "Berita",
+    pill: "bg-purple text-white",
+    blob: "bg-purple",
+    header: "bg-lavender",
+  },
   "tips-bisnis": {
     label: "Tips Bisnis",
     pill: "bg-coral text-ink",
@@ -35,15 +41,19 @@ export type CategoryKey = keyof typeof CATEGORIES;
 export type ArticleBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  | { type: "html"; html: string };
 
 export type Article = {
+  id?: number;
   slug: string;
   title: string;
   excerpt: string;
   category: CategoryKey;
   /** ISO date (YYYY-MM-DD) */
   date: string;
+  coverImage?: string | null;
+  published?: boolean;
   body: ArticleBlock[];
 };
 

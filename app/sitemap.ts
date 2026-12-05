@@ -1,8 +1,11 @@
 import { MetadataRoute } from "next";
-import { ARTICLES } from "@/lib/articles";
+import { getPublishedArticles } from "@/lib/articles-db";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://elevora.com"; // Replace with production URL
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = "https://elevora.com";
+  const articles = await getPublishedArticles();
 
   return [
     {
@@ -17,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    ...ARTICLES.map((a) => ({
+    ...articles.map((a) => ({
       url: `${baseUrl}/artikel/${a.slug}`,
       lastModified: new Date(a.date),
       changeFrequency: "monthly" as const,

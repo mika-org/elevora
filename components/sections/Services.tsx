@@ -2,6 +2,12 @@
 
 import { ShoppingBag, Check } from "lucide-react";
 import { Highlight, SectionTitle } from "@/components/shared/Highlight";
+import {
+  DEFAULT_LANDING_CONTENT,
+  getColorMeta,
+  type ServiceIllustrationKey,
+  type ServicesContent,
+} from "@/lib/landing-content";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -123,54 +129,16 @@ function AutomationIllustration() {
   );
 }
 
-/* ---------- Data ---------- */
+const ILLUSTRATIONS: Record<ServiceIllustrationKey, () => React.ReactNode> = {
+  shop: ShopIllustration,
+  website: WebsiteIllustration,
+  orders: OrdersIllustration,
+  stock: StockIllustration,
+  dashboard: DashboardIllustration,
+  automation: AutomationIllustration,
+};
 
-const SERVICES = [
-  {
-    title: "Toko online",
-    desc: "Pelanggan bisa lihat produk dan pesan kapan aja, bahkan pas toko fisik kamu lagi tutup",
-    blob: "bg-coral",
-    hover: "bg-coral",
-    Illustration: ShopIllustration,
-  },
-  {
-    title: "Website usaha",
-    desc: "Wajah usahamu di internet. Rapi, cepat dibuka, dan nyaman dilihat dari HP, jadi calon pelanggan langsung percaya",
-    blob: "bg-blue",
-    hover: "bg-blue",
-    Illustration: WebsiteIllustration,
-  },
-  {
-    title: "Sistem pesanan",
-    desc: "Semua pesanan masuk ke satu tempat, bukan tercecer di chat. Jadi nggak ada lagi yang kelewat",
-    blob: "bg-teal",
-    hover: "bg-teal",
-    Illustration: OrdersIllustration,
-  },
-  {
-    title: "Pencatatan stok",
-    desc: "Stok kecatat otomatis, jadi nggak ada lagi selisih yang bikin pusing",
-    blob: "bg-yellow",
-    hover: "bg-yellow",
-    Illustration: StockIllustration,
-  },
-  {
-    title: "Dashboard laporan",
-    desc: "Omzet, pesanan, dan stok bisa kamu lihat sekali buka. Ambil keputusan jadi lebih mantap",
-    blob: "bg-purple",
-    hover: "bg-purple",
-    Illustration: DashboardIllustration,
-  },
-  {
-    title: "Otomasi",
-    desc: "Balasan, notifikasi, dan rekap jalan sendiri. Kamu fokus ngembangin bisnis, bukan ngurusin yang repetitif",
-    blob: "bg-orange",
-    hover: "bg-orange",
-    Illustration: AutomationIllustration,
-  },
-];
-
-export function Services() {
+export function Services({ data = DEFAULT_LANDING_CONTENT.services }: { data?: ServicesContent }) {
   return (
     <section id="layanan" className="sheet bg-sky pb-28 pt-20">
       <div className="mx-auto max-w-6xl px-6">
@@ -179,54 +147,59 @@ export function Services() {
         </SectionTitle>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ title, desc, blob, hover, Illustration }) => (
-            <div
-              key={title}
-              tabIndex={0}
-              className="group relative min-h-[150px] overflow-hidden rounded-2xl bg-white p-5 shadow-[0_10px_30px_-18px_rgba(27,31,58,0.35)] outline-none focus-visible:ring-2 focus-visible:ring-blue"
-            >
-              <span
-                aria-hidden
-                className={cn("absolute -right-6 -top-6 h-16 w-16 rounded-full", blob)}
-              />
-              <h3 className="pr-10 text-base font-semibold text-ink">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{desc}</p>
-
-              {/* Hover state */}
+          {data.items.map((item, idx) => {
+            const colorMeta = getColorMeta(item.color);
+            const Illustration = ILLUSTRATIONS[item.illustration] ?? WebsiteIllustration;
+            const hoverBg = colorMeta.bg;
+            return (
               <div
-                aria-hidden
-                className={cn(
-                  "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100",
-                  hover
-                )}
+                key={`${idx}-${item.title}`}
+                tabIndex={0}
+                className="group relative min-h-[150px] overflow-hidden rounded-2xl bg-white p-5 shadow-[0_10px_30px_-18px_rgba(27,31,58,0.35)] outline-none focus-visible:ring-2 focus-visible:ring-blue"
               >
-                <div className="translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
-                  <Illustration />
-                </div>
                 <span
+                  aria-hidden
+                  className={cn("absolute -right-6 -top-6 h-16 w-16 rounded-full", hoverBg)}
+                />
+                <h3 className="pr-10 text-base font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.desc}</p>
+
+                {/* Hover state */}
+                <div
+                  aria-hidden
                   className={cn(
-                    "text-xs font-semibold",
-                    hover === "bg-yellow" || hover === "bg-teal" || hover === "bg-orange"
-                      ? "text-ink"
-                      : "text-white"
+                    "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100",
+                    hoverBg
                   )}
                 >
-                  {title}
-                </span>
+                  <div className="translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
+                    <Illustration />
+                  </div>
+                  <span
+                    className={cn(
+                      "text-xs font-semibold",
+                      hoverBg === "bg-yellow" || hoverBg === "bg-teal" || hoverBg === "bg-orange"
+                        ? "text-ink"
+                        : "text-white"
+                    )}
+                  >
+                    {item.title}
+                  </span>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <p className="mt-6 text-sm text-ink">
-          Nggak ada di daftar?{" "}
+          {data.footerPrompt}{" "}
           <a
-            href={whatsappLink("Halo Elevore, aku butuh sistem custom untuk bisnisku")}
+            href={whatsappLink(data.footerWhatsappText)}
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium underline-offset-4 hover:text-blue hover:underline"
           >
-            Kami buatkan custom
+            {data.footerLinkLabel}
           </a>
         </p>
       </div>

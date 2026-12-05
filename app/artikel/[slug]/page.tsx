@@ -3,53 +3,65 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ArticleCard } from "@/components/artikel/ArticleCard";
-import { ARTICLES, CATEGORIES, formatDate, getArticle, type ArticleBlock } from "@/lib/articles";
+import { CATEGORIES, formatDate, type ArticleBlock } from "@/lib/articles";
+import { getPublishedArticleBySlug, getPublishedArticles } from "@/lib/articles-db";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-// Only the articles we know about exist; anything else is a 404.
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return ARTICLES.map((a) => ({ slug: a.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(props: PageProps<"/artikel/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const article = getArticle(slug);
+  const article = await getPublishedArticleBySlug(slug);
   if (!article) return {};
   return {
     title: `${article.title} — Elevore`,
     description: article.excerpt,
     alternates: { canonical: `/artikel/${article.slug}` },
-    openGraph: { type: "article", title: article.title, description: article.excerpt },
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.excerpt,
+      ...(article.coverImage ? { images: [article.coverImage] } : {}),
+    },
   };
 }
 
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
+    case "html":
+      return (
+        <div
+          className="article-prose mt-4"
+          dangerouslySetInnerHTML={{ __html: block.html }}
+        />
+      );
     case "h2":
       return <h2 className="mt-10 text-xl font-bold text-ink sm:text-2xl">{block.text}</h2>;
     case "ul":
       return (
         <ul className="mt-4 list-disc space-y-1.5 pl-5 marker:text-ink">
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
+          {block.items.map((item, idx) => (
+            <li key={`${idx}-${item}`}>{item}</li>
           ))}
         </ul>
       );
     default:
-      return <p className="mt-4">{block.text}</p>;
+      return <p className="mt-4 whitespace-pre-line">{block.text}</p>;
   }
 }
 
 export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
   const { slug } = await props.params;
-  const article = getArticle(slug);
+  const [article, allArticles] = await Promise.all([
+    getPublishedArticleBySlug(slug),
+    getPublishedArticles(),
+  ]);
+
   if (!article) notFound();
 
-  const cat = CATEGORIES[article.category];
-  const others = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const cat = CATEGORIES[article.category] ?? CATEGORIES.berita;
+  const others = allArticles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
   return (
     <article>
@@ -78,6 +90,17 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
 
       <div className="sheet bg-cream pb-24 pt-14">
         <div className="mx-auto max-w-2xl px-6 text-[15px] leading-relaxed text-ink sm:text-base">
+          {article.coverImage && (
+            <div className="mb-8 overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={article.coverImage}
+                alt={article.title}
+                className="max-h-[420px] w-full object-cover"
+              />
+            </div>
+          )}
+
           {article.body.map((block, i) => (
             <Block key={i} block={block} />
           ))}
@@ -96,16 +119,18 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
           </aside>
         </div>
 
-        <section aria-labelledby="baca-juga" className="mx-auto mt-16 max-w-6xl px-6">
-          <h2 id="baca-juga" className="text-2xl font-bold text-ink">
-            Baca juga
-          </h2>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((a) => (
-              <ArticleCard key={a.slug} article={a} />
-            ))}
-          </div>
-        </section>
+        {others.length > 0 && (
+          <section aria-labelledby="baca-juga" className="mx-auto mt-16 max-w-6xl px-6">
+            <h2 id="baca-juga" className="text-2xl font-bold text-ink">
+              Baca juga
+            </h2>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {others.map((a) => (
+                <ArticleCard key={a.slug} article={a} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </article>
   );

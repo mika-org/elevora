@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { ArticleCard } from "@/components/artikel/ArticleCard";
-import { ARTICLES, CATEGORIES, type CategoryKey } from "@/lib/articles";
+import { CATEGORIES, type Article, type CategoryKey } from "@/lib/articles";
 import { cn } from "@/lib/utils";
 
 const FILTERS: { key: CategoryKey | "semua"; label: string }[] = [
@@ -14,18 +14,18 @@ const FILTERS: { key: CategoryKey | "semua"; label: string }[] = [
   })),
 ];
 
-export function ArticleList() {
+export function ArticleList({ articles }: { articles: Article[] }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<CategoryKey | "semua">("semua");
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ARTICLES.filter(
+    return articles.filter(
       (a) =>
         (filter === "semua" || a.category === filter) &&
         (!q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q))
     );
-  }, [query, filter]);
+  }, [articles, query, filter]);
 
   return (
     <>
