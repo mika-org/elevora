@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import confetti from "canvas-confetti";
 import { Highlight, SectionTitle } from "@/components/shared/Highlight";
 import { cn } from "@/lib/utils";
 
@@ -43,11 +42,13 @@ export function Problems() {
     else next.add(i);
     setSolved(next);
     if (next.size === PROBLEMS.length) {
-      confetti({
-        particleCount: 90,
-        spread: 70,
-        origin: { y: 0.7 },
-        colors: ["#FF6B6B", "#1E79EE", "#55BDB5", "#7B47CB", "#FDBE3B"],
+      void import("canvas-confetti").then(({ default: confetti }) => {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { y: 0.7 },
+          colors: ["#FF6B6B", "#1565D8", "#55BDB5", "#7B47CB", "#FDBE3B"],
+        });
       });
     }
   };

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { Providers } from "./providers";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { DeferredScripts } from "@/components/shared/DeferredScripts";
 
 const GTM_ID = "GTM-NKC86WXM";
 
@@ -188,20 +188,7 @@ export default function RootLayout({
             title="Google Tag Manager"
           />
         </noscript>
-        <Script id="gtm-init" strategy="lazyOnload">
-          {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
-        </Script>
-        <Script
-          id="gtm-script"
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script
-          id="adsense-script"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6862688611159369"
-          strategy="lazyOnload"
-          crossOrigin="anonymous"
-        />
+        <DeferredScripts />
         <Providers>
           <SiteChrome>{children}</SiteChrome>
         </Providers>

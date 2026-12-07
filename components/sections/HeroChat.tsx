@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type ChatStep =
@@ -50,57 +49,47 @@ export function HeroChat() {
   return (
     <div
       ref={scrollRef}
-      className="flex h-[320px] w-full flex-col justify-start gap-3 overflow-y-auto overscroll-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-3xl bg-white p-5 shadow-[0_20px_50px_-24px_rgba(27,31,58,0.25)] sm:h-[340px]"
+      className="flex h-[320px] w-full flex-col justify-start gap-3 overflow-y-auto overscroll-contain scroll-smooth [contain:layout_style] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-3xl bg-white p-5 shadow-[0_20px_50px_-24px_rgba(27,31,58,0.25)] sm:h-[340px]"
       aria-label="Contoh percakapan dengan Elevore"
       role="img"
     >
-      <AnimatePresence initial={false}>
-        {visible.map((m, i) =>
-          "typing" in m ? (
-            <motion.div
-              key={`typing-${step}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className={cn(
-                "flex w-fit gap-1 rounded-full px-3 py-2",
-                m.from === "kamu" ? "self-end bg-blue" : "self-start bg-yellow"
-              )}
-            >
-              {[0, 1, 2].map((d) => (
-                <motion.span
-                  key={d}
-                  className={cn(
-                    "h-1.5 w-1.5 rounded-full",
-                    m.from === "kamu" ? "bg-white" : "bg-ink"
-                  )}
-                  animate={{ opacity: [0.3, 1, 0.3] }}
-                  transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15 }}
-                />
-              ))}
-            </motion.div>
-          ) : (
-            <motion.div
-              key={`${i}-${m.text}`}
-              initial={{ opacity: 0, y: 10, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className={cn(
-                "max-w-[78%] rounded-2xl px-4 py-2.5 text-sm",
-                m.from === "kamu"
-                  ? "self-end rounded-tr-md bg-blue text-white"
-                  : "self-start rounded-tl-md bg-yellow text-ink"
-              )}
-            >
-              <span className="block text-[10px] font-semibold opacity-95">
-                {m.from === "kamu" ? "Kamu" : "Elevore"}
-              </span>
-              {m.text}
-            </motion.div>
-          )
-        )}
-      </AnimatePresence>
+      {visible.map((m, i) =>
+        "typing" in m ? (
+          <div
+            key={`typing-${step}`}
+            className={cn(
+              "flex w-fit gap-1 rounded-full px-3 py-2 animate-in fade-in slide-in-from-bottom-1 duration-200",
+              m.from === "kamu" ? "self-end bg-blue" : "self-start bg-yellow"
+            )}
+          >
+            {[0, 1, 2].map((d) => (
+              <span
+                key={d}
+                style={{ animationDelay: `${d * 150}ms` }}
+                className={cn(
+                  "h-1.5 w-1.5 animate-pulse rounded-full",
+                  m.from === "kamu" ? "bg-white" : "bg-ink"
+                )}
+              />
+            ))}
+          </div>
+        ) : (
+          <div
+            key={`${i}-${m.text}`}
+            className={cn(
+              "max-w-[78%] rounded-2xl px-4 py-2.5 text-sm animate-in fade-in slide-in-from-bottom-2 duration-300",
+              m.from === "kamu"
+                ? "self-end rounded-tr-md bg-blue text-white"
+                : "self-start rounded-tl-md bg-yellow text-ink"
+            )}
+          >
+            <span className="block text-[10px] font-semibold opacity-95">
+              {m.from === "kamu" ? "Kamu" : "Elevore"}
+            </span>
+            {m.text}
+          </div>
+        )
+      )}
     </div>
   );
 }
