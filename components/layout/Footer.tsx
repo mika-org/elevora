@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { NAV_LINKS, SOCIAL_LINKS, whatsappLink } from "@/lib/site";
 
@@ -47,8 +48,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-ink/10 pt-6 text-xs text-ink-soft">
-          © 2026 Elevore
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6 text-xs text-ink-soft">
+          <span>© 2026 Elevore</span>
+          <Link
+            href="/admin/login"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-blue hover:text-blue"
+          >
+            <Lock className="h-3.5 w-3.5" />
+            Login Admin
+          </Link>
         </div>
       </div>
     </footer>

@@ -4,37 +4,10 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { Highlight, SectionTitle } from "@/components/shared/Highlight";
+import { DEFAULT_LANDING_CONTENT, type FaqContent } from "@/lib/landing-content";
 import { cn } from "@/lib/utils";
 
-// TODO: review answers 2–6 with the team (only #1 is written in the Figma file).
-const FAQS = [
-  {
-    q: "Harus paham teknis?",
-    a: "Nggak kok. Kamu cukup cerita soal bisnismu. Urusan teknis kami yang pegang dan kami pastikan sesuai sama kebutuhan bisnismu.",
-  },
-  {
-    q: "Berapa lama pengerjaannya?",
-    a: "Tergantung kerumitan dan fiturnya. Setelah ngobrol, kami kasih perkiraan waktu yang jelas sebelum mulai mengerjakan.",
-  },
-  {
-    q: "Bagaimana kalau mau ubah isi website?",
-    a: "Kamu bisa ganti foto, harga, atau info sendiri lewat dashboard yang gampang dipakai. Kalau butuh perubahan yang lebih besar, tinggal kabari kami.",
-  },
-  {
-    q: "Ada pendampingan setelah jadi?",
-    a: "Ada. Setelah peluncuran kami bantu jelasin cara pakainya dan siap bantu kalau ada kendala.",
-  },
-  {
-    q: "Bisa untuk sekolah atau usaha non-UMKM?",
-    a: "Bisa. Kami juga bikin website dan sistem untuk sekolah, instansi, maupun usaha lain. Ceritain aja kebutuhannya.",
-  },
-  {
-    q: "Bagaimana cara bayarnya?",
-    a: "Detail pembayaran kami sampaikan setelah estimasi disepakati. Tanyakan langsung lewat WhatsApp ya.",
-  },
-];
-
-export function FAQ() {
+export function FAQ({ data = DEFAULT_LANDING_CONTENT.faq }: { data?: FaqContent }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -45,11 +18,11 @@ export function FAQ() {
         </SectionTitle>
 
         <div className="mt-10 flex flex-col gap-3">
-          {FAQS.map((item, i) => {
+          {data.items.map((item, i) => {
             const isOpen = open === i;
             return (
               <div
-                key={item.q}
+                key={`${i}-${item.q}`}
                 className={cn(
                   "rounded-xl border bg-white transition-colors",
                   isOpen ? "border-blue shadow-[0_8px_24px_-16px_rgba(30,121,238,0.6)]" : "border-ink/10"

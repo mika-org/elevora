@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /** Figma "Artikel Card": white card, category pill, colored blob in the top-right corner. */
 export function ArticleCard({ article }: { article: Article }) {
-  const cat = CATEGORIES[article.category];
+  const cat = CATEGORIES[article.category] ?? CATEGORIES.berita;
 
   return (
     <Link
@@ -18,6 +18,16 @@ export function ArticleCard({ article }: { article: Article }) {
           cat.blob
         )}
       />
+      {article.coverImage && (
+        <div className="mb-4 -mx-6 -mt-6 h-40 overflow-hidden bg-ink/5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={article.coverImage}
+            alt={article.title}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+      )}
       <span className={cn("self-start rounded-full px-2.5 py-0.5 text-[11px] font-semibold", cat.pill)}>
         {cat.label}
       </span>
