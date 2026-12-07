@@ -1,25 +1,35 @@
-import { MetadataRoute } from "next";
-import { ARTICLES } from "@/lib/articles";
+import type { MetadataRoute } from "next";
+import { getPublishedArticles } from "@/lib/articles-db";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+function toValidDate(value: string | undefined): Date {
+  if (!value) return new Date();
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://elevore.web.id";
+  const articles = await getPublishedArticles();
+  const now = new Date();
 
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: `${baseUrl}/`,
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/artikel`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    ...ARTICLES.map((a) => ({
-      url: `${baseUrl}/artikel/${a.slug}`,
-      lastModified: new Date(a.date),
+    ...articles.map((a) => ({
+      url: `${baseUrl}/artikel/${encodeURIComponent(a.slug)}`,
+      lastModified: toValidDate(a.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
