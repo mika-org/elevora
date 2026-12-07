@@ -91,7 +91,7 @@ export function Portfolio({
                     <motion.span
                       key="hint"
                       initial={{ opacity: 0 }}
-                      animate={{ opacity: 0.8 }}
+                      animate={{ opacity: 0.95 }}
                       exit={{ opacity: 0 }}
                       className="mt-1 text-xs"
                     >

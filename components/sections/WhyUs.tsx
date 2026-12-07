@@ -27,7 +27,7 @@ export function WhyUs({ data = DEFAULT_LANDING_CONTENT.whyUs }: { data?: WhyUsCo
                 )}
               >
                 <h3 className="text-base font-bold">{r.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed opacity-90">{r.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed opacity-95">{r.desc}</p>
               </div>
             );
           })}

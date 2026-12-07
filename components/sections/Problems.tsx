@@ -10,7 +10,7 @@ const PROBLEMS = [
   {
     title: "Pesanan numpuk di WA dan DM",
     solution: "Sistem pesanan: semua pesanan masuk ke satu tempat.",
-    color: "bg-coral text-white",
+    color: "bg-coral text-ink",
   },
   {
     title: "Stok sering selisih",
@@ -95,7 +95,7 @@ export function Problems() {
                     transition={{ duration: 0.2 }}
                     className={cn(
                       "mt-2 block text-xs leading-snug",
-                      isSolved ? "font-semibold" : "opacity-80"
+                      isSolved ? "font-semibold" : "opacity-95"
                     )}
                   >
                     {isSolved ? p.solution : "Ketuk untuk lihat jalan keluarnya"}

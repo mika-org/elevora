@@ -10,7 +10,7 @@ const GTM_ID = "GTM-NKC86WXM";
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -168,11 +168,6 @@ export default function RootLayout({
     >
       <head>
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6862688611159369"
-          crossOrigin="anonymous"
-        />
-        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             // Escape "<" so data can never close the script tag early.
@@ -193,13 +188,19 @@ export default function RootLayout({
             title="Google Tag Manager"
           />
         </noscript>
-        <Script id="gtm-init" strategy="afterInteractive">
+        <Script id="gtm-init" strategy="lazyOnload">
           {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}
         </Script>
         <Script
           id="gtm-script"
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
+        />
+        <Script
+          id="adsense-script"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6862688611159369"
+          strategy="lazyOnload"
+          crossOrigin="anonymous"
         />
         <Providers>
           <SiteChrome>{children}</SiteChrome>

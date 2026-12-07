@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin CMS — Elevore",
+  title: "Admin CMS",
   robots: { index: false, follow: false },
 };
 

@@ -38,7 +38,7 @@
   --color-ink: #1b1f3a;
   --color-ink-soft: #5b6075;
   --color-coral: #ff6b6b;
-  --color-blue: #1e79ee;
+  --color-blue: #1565d8;
   --color-teal: #55bdb5;
   --color-yellow: #fdbe3b;
   --color-purple: #7b47cb;
@@ -58,7 +58,7 @@
   --card-foreground: #1b1f3a;
   --popover: #ffffff;
   --popover-foreground: #1b1f3a;
-  --primary: #1e79ee;
+  --primary: #1565d8;
   --primary-foreground: #ffffff;
   --secondary: #fdbe3b;
   --secondary-foreground: #1b1f3a;
@@ -69,7 +69,7 @@
   --destructive: #ef4444;
   --border: #e7e4dc;
   --input: #e7e4dc;
-  --ring: #1e79ee;
+  --ring: #1565d8;
   --radius: 1rem;
 }
 

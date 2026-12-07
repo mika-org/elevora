@@ -7,7 +7,7 @@ import { LoginForm } from "@/components/admin/LoginForm";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Login Admin — Elevore",
+  title: "Login Admin",
   robots: { index: false, follow: false },
 };
 

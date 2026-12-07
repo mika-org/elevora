@@ -106,7 +106,7 @@ export const LANDING_SECTION_KEYS: LandingSectionKey[] = [
 ];
 
 export const BRAND_COLOR_OPTIONS: { key: BrandColor; label: string; bg: string; text: string; mark: string }[] = [
-  { key: "coral", label: "Coral", bg: "bg-coral", text: "text-white", mark: "text-coral" },
+  { key: "coral", label: "Coral", bg: "bg-coral", text: "text-ink", mark: "text-coral" },
   { key: "blue", label: "Biru", bg: "bg-blue", text: "text-white", mark: "text-blue" },
   { key: "teal", label: "Teal", bg: "bg-teal", text: "text-ink", mark: "text-teal" },
   { key: "yellow", label: "Kuning", bg: "bg-yellow", text: "text-ink", mark: "text-yellow" },

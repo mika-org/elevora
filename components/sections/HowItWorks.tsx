@@ -80,6 +80,7 @@ export function HowItWorks({
             <div
               className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-[#ece6d6]"
               role="progressbar"
+              aria-label="Progres langkah cara kerja"
               aria-valuemin={1}
               aria-valuemax={steps.length}
               aria-valuenow={safeActive + 1}

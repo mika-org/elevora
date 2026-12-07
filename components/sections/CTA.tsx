@@ -8,7 +8,7 @@ export function CTA() {
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Siap <Highlight tone="yellow">cerita?</Highlight>
         </h2>
-        <p className="mt-4 text-sm text-white/85">Ubah cerita kamu jadi alat untuk bantu bisnismu</p>
+        <p className="mt-4 text-sm text-white/95">Ubah cerita kamu jadi alat untuk bantu bisnismu</p>
         <a
           href={whatsappLink()}
           target="_blank"
