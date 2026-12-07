@@ -1,12 +1,11 @@
 // Central place for contact links and nav items used across the landing page.
-// TODO: replace the WhatsApp number and social links with the real ones.
-export const WHATSAPP_NUMBER = "6282134567890";
+export const WHATSAPP_NUMBER = "6285724244474";
 
 export const whatsappLink = (text = "Halo Elevore, aku mau ngobrol soal bisnisku") =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 export const SOCIAL_LINKS = {
-  instagram: "https://instagram.com/",
+  instagram: "https://instagram.com/elevore.company",
   tiktok: "https://tiktok.com/",
 };
 

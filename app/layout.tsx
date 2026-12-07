@@ -101,37 +101,64 @@ export default function RootLayout({
   // Inject structured JSON-LD schema markup
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Elevore",
-    "alternateName": [
-      "Elevore Digital Business Solutions",
-      "Elevore Indonesia",
-      "Elevore ID",
-    ],
-    "url": "https://elevore.web.id",
-    "logo": "https://elevore.web.id/logo.png",
-    "image": "https://elevore.web.id/og-image.png",
-    "description":
-      "Elevore bantu bisnis maupun UMKM kamu naik level lewat website, aplikasi & automasi custom. Ngobrol dulu aja soal bisnismu, urusan digitalisasi kami yang akan urus",
-    "telephone": "+6282134567890",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Jakarta",
-      "addressCountry": "ID",
-    },
-    "priceRange": "$$",
-    "areaServed": {
-      "@type": "Country",
-      "name": "Indonesia",
-    },
-    "knowsAbout": [
-      "Digital Business Solutions",
-      "Web Development",
-      "Website UMKM",
-      "E-Commerce & Toko Online",
-      "Sistem Kasir POS",
-      "Dashboard Admin Custom",
-      "Otomasi Bisnis",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://elevore.web.id/#organization",
+        "name": "Elevore",
+        "url": "https://elevore.web.id",
+        "logo": "https://elevore.web.id/og-image.png",
+        "image": "https://elevore.web.id/og-image.png",
+        "description":
+          "Elevore membantu UMKM dan bisnis naik level lewat website, aplikasi, dan otomasi custom.",
+        "telephone": "085724244474",
+        "areaServed": [
+          { "@type": "City", "name": "Bandung" },
+          { "@type": "Country", "name": "Indonesia" },
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bandung",
+          "addressRegion": "Jawa Barat",
+          "addressCountry": "ID",
+        },
+        "sameAs": ["https://instagram.com/elevore.company"],
+      },
+      {
+        "@type": "Service",
+        "name": "Pembuatan Website dan Toko Online untuk UMKM",
+        "serviceType": "Web development",
+        "provider": { "@id": "https://elevore.web.id/#organization" },
+        "areaServed": "Indonesia",
+      },
+      {
+        "@type": "Service",
+        "name": "Sistem Pesanan, Pencatatan Stok, dan Dashboard Laporan",
+        "serviceType": "Custom business software",
+        "provider": { "@id": "https://elevore.web.id/#organization" },
+        "areaServed": "Indonesia",
+      },
+      {
+        "@type": "Service",
+        "name": "Otomasi Bisnis",
+        "serviceType": "Business automation",
+        "provider": { "@id": "https://elevore.web.id/#organization" },
+        "areaServed": "Indonesia",
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Harus paham teknis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text":
+                "Nggak kok. Kamu cukup cerita soal bisnismu. Urusan teknis kami yang pegang dan kami pastikan sesuai sama kebutuhan bisnismu.",
+            },
+          },
+        ],
+      },
     ],
   };
 

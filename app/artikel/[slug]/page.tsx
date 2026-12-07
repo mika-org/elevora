@@ -19,7 +19,7 @@ export async function generateMetadata(props: PageProps<"/artikel/[slug]">): Pro
   const article = getArticle(slug);
   if (!article) return {};
   return {
-    title: `${article.title} — Elevore`,
+    title: article.title,
     description: article.excerpt,
     alternates: { canonical: `/artikel/${article.slug}` },
     openGraph: { type: "article", title: article.title, description: article.excerpt },
