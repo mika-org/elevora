@@ -42,7 +42,7 @@ export function Navbar() {
           <a
             href={whatsappLink()}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
             className="rounded-lg bg-blue px-5 py-2.5 text-sm font-medium text-white shadow-[0_6px_16px_-6px_rgba(30,121,238,0.7)] transition hover:-translate-y-0.5 hover:bg-[#1468d6]"
           >
             Ngobrol Yuk
@@ -83,7 +83,7 @@ export function Navbar() {
               <a
                 href={whatsappLink()}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className="mt-2 rounded-lg bg-blue px-5 py-3 text-center text-sm font-medium text-white"
               >
                 Ngobrol Yuk

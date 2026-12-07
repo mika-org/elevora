@@ -2,7 +2,7 @@
 export const WHATSAPP_NUMBER = "6285724244474";
 
 export const whatsappLink = (text = "Halo Elevore, aku mau ngobrol soal bisnisku") =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  `/go/wa?text=${encodeURIComponent(text)}`;
 
 export const SOCIAL_LINKS = {
   instagram: "https://instagram.com/elevore.company",

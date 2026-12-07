@@ -23,7 +23,7 @@ export function Hero() {
             <a
               href={whatsappLink()}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="nofollow noopener noreferrer"
               className="rounded-lg bg-blue px-6 py-3 text-sm font-medium text-white shadow-[0_8px_20px_-8px_rgba(21,101,216,0.8)] transition hover:-translate-y-0.5"
             >
               Yuk ngobrol

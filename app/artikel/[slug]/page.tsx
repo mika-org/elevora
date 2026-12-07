@@ -111,7 +111,7 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
             <a
               href={whatsappLink(`Halo Elevore, aku baru baca artikel "${article.title}" dan mau ngobrol`)}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="nofollow noopener noreferrer"
               className="mt-6 inline-block rounded-lg bg-yellow px-6 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5"
             >
               Ngobrol via WhatsApp

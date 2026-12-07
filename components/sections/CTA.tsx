@@ -12,7 +12,7 @@ export function CTA() {
         <a
           href={whatsappLink()}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="nofollow noopener noreferrer"
           className="mt-7 inline-block rounded-lg bg-yellow px-6 py-3 text-sm font-semibold text-ink shadow-[0_10px_24px_-10px_rgba(0,0,0,0.35)] transition hover:-translate-y-0.5"
         >
           Ngobrol via WhatsApp

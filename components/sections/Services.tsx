@@ -196,7 +196,7 @@ export function Services({ data = DEFAULT_LANDING_CONTENT.services }: { data?: S
           <a
             href={whatsappLink(data.footerWhatsappText)}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
             className="font-medium underline-offset-4 hover:text-blue hover:underline"
           >
             {data.footerLinkLabel}

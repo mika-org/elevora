@@ -18,7 +18,7 @@ export function Pricing({ data = DEFAULT_LANDING_CONTENT.pricing }: { data?: Pri
         <a
           href={whatsappLink(data.whatsappText)}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="nofollow noopener noreferrer"
           className="w-fit rounded-2xl bg-yellow px-6 py-5 text-ink shadow-[0_14px_30px_-12px_rgba(253,190,59,0.6)] transition hover:-translate-y-1 hover:rotate-[-1deg]"
         >
           <span className="block text-2xl font-bold sm:text-3xl">{data.priceText}</span>
