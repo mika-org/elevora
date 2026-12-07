@@ -1,0 +1,32 @@
+# Elevore
+
+> Elevore adalah penyedia solusi digital bisnis berbasis di Bandung, Indonesia yang membantu UMKM, sekolah, instansi, dan bisnis berkembang lewat pembuatan website, toko online, aplikasi/sistem bisnis custom, dan otomasi.
+
+## Layanan
+
+- **Toko Online**: Website katalog dan pemesanan agar pelanggan bisa melihat produk dan memesan kapan saja.
+- **Website Usaha**: Company profile dan landing page yang rapi, cepat dibuka, dan nyaman dilihat di HP.
+- **Sistem Pesanan**: Pengelolaan pesanan terpusat agar pesanan tidak tercecer di chat WhatsApp.
+- **Pencatatan Stok**: Pencatatan stok otomatis untuk meminimalkan selisih barang.
+- **Dashboard Laporan**: Ringkasan omzet, pesanan, dan stok dalam satu tampilan untuk pengambilan keputusan.
+- **Otomasi Bisnis**: Balasan otomatis, notifikasi pesanan, dan rekap harian otomatis.
+
+## Halaman Utama
+
+- [Beranda](https://elevore.web.id/): Informasi lengkap layanan, cara kerja, portofolio, estimasi, dan FAQ Elevore.
+- [Artikel](https://elevore.web.id/artikel): Kumpulan tips bisnis, tips IT, cerita UMKM, dan tips marketing.
+- [Sitemap](https://elevore.web.id/sitemap.xml): Daftar seluruh URL publik Elevore.
+
+## Artikel
+
+- [Pesanan numpuk di WA? Ini tanda usahamu siap dirapikan](https://elevore.web.id/artikel/pesanan-numpuk-di-wa): Tanda-tanda usaha perlu sistem pesanan terpusat dan langkah awal merapikan alur order.
+- [Kenapa stok sering selisih, dan cara mencarinya](https://elevore.web.id/artikel/kenapa-stok-sering-selisih): Penyebab umum selisih stok pada UMKM dan cara melacaknya.
+- [Kenapa lihat mockup dulu itu penting](https://elevore.web.id/artikel/kenapa-lihat-mockup-dulu): Penjelasan pentingnya melihat rancangan tampilan (mockup) sebelum development dimulai.
+- [CMS itu apa? Penjelasan simpel dijamin ngerti](https://elevore.web.id/artikel/cms-itu-apa): Pengenalan CMS untuk mengelola teks, foto, harga, dan artikel website sendiri tanpa paham teknis.
+
+## Kontak & Lokasi
+
+- **Lokasi**: Bandung, Jawa Barat, Indonesia (melayani seluruh Indonesia)
+- **Telepon / WhatsApp**: 085724244474 (https://wa.me/6285724244474)
+- **Instagram**: https://instagram.com/elevore.company
+- **Website**: https://elevore.web.id
