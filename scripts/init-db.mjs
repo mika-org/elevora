@@ -199,6 +199,16 @@ async function main() {
       );
     `);
 
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS uploaded_media (
+        filename VARCHAR(255) PRIMARY KEY,
+        mime_type VARCHAR(100) NOT NULL,
+        size INTEGER NOT NULL,
+        data BYTEA NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `);
+
     const existingUser = await pool.query("SELECT id, username FROM users WHERE username = $1", [
       DEFAULT_ADMIN_USERNAME.toLowerCase(),
     ]);

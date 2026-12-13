@@ -2,6 +2,7 @@ import { query } from "@/lib/db";
 import {
   DEFAULT_LANDING_CONTENT,
   LANDING_SECTION_KEYS,
+  type BrandingContent,
   type LandingContent,
   type LandingSectionKey,
 } from "@/lib/landing-content";
@@ -32,6 +33,7 @@ export async function getLandingContent(): Promise<LandingContent> {
     );
 
     const merged: LandingContent = {
+      branding: DEFAULT_LANDING_CONTENT.branding,
       services: DEFAULT_LANDING_CONTENT.services,
       howItWorks: DEFAULT_LANDING_CONTENT.howItWorks,
       portfolio: DEFAULT_LANDING_CONTENT.portfolio,
@@ -52,6 +54,36 @@ export async function getLandingContent(): Promise<LandingContent> {
   } catch (error) {
     console.error("Failed to fetch landing content from DB, using defaults:", error);
     return DEFAULT_LANDING_CONTENT;
+  }
+}
+
+export async function getBrandingContent(): Promise<BrandingContent> {
+  try {
+    await ensureSiteSectionsTable();
+    const { rows } = await query<{ data: unknown }>(
+      "SELECT data FROM site_sections WHERE key = 'branding' LIMIT 1"
+    );
+    const raw = rows[0]?.data;
+    if (raw && typeof raw === "object") {
+      const candidate = raw as Partial<BrandingContent>;
+      return {
+        logoUrl:
+          typeof candidate.logoUrl === "string" && candidate.logoUrl.trim()
+            ? candidate.logoUrl.trim()
+            : DEFAULT_LANDING_CONTENT.branding.logoUrl,
+        brandName:
+          typeof candidate.brandName === "string"
+            ? candidate.brandName.trim()
+            : DEFAULT_LANDING_CONTENT.branding.brandName,
+        showBrandText:
+          typeof candidate.showBrandText === "boolean"
+            ? candidate.showBrandText
+            : DEFAULT_LANDING_CONTENT.branding.showBrandText,
+      };
+    }
+    return DEFAULT_LANDING_CONTENT.branding;
+  } catch {
+    return DEFAULT_LANDING_CONTENT.branding;
   }
 }
 

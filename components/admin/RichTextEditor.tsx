@@ -1,6 +1,7 @@
 "use client";
 
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useRef, useState } from "react";
+import { useEditor, EditorContent, Node, mergeAttributes, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
 import LinkExtension from "@tiptap/extension-link";
@@ -9,10 +10,12 @@ import {
   Bold,
   Heading2,
   Heading3,
+  ImagePlus,
   Italic,
   Link2,
   List,
   ListOrdered,
+  Loader2,
   Minus,
   Quote,
   Redo2,
@@ -21,19 +24,102 @@ import {
   Undo2,
   Unlink,
 } from "lucide-react";
+import { uploadAdminImage } from "@/lib/client-upload";
 import { cn } from "@/lib/utils";
+
+const ArticleImageExtension = Node.create({
+  name: "image",
+  group: "block",
+  draggable: true,
+  selectable: true,
+
+  addAttributes() {
+    return {
+      src: { default: null },
+      alt: { default: "" },
+    };
+  },
+
+  parseHTML() {
+    return [{ tag: "img[src]" }];
+  },
+
+  renderHTML({ HTMLAttributes }) {
+    return ["img", mergeAttributes(HTMLAttributes)];
+  },
+});
 
 interface RichTextEditorProps {
   value: string;
   onChange: (html: string) => void;
   placeholder?: string;
+  onUploadingChange?: (uploading: boolean) => void;
+  onError?: (message: string) => void;
+}
+
+function ToolbarBtn({
+  active,
+  disabled,
+  onClick,
+  title,
+  children,
+}: {
+  active?: boolean;
+  disabled?: boolean;
+  onClick: () => void;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+      className={cn(
+        "grid h-8 w-8 place-items-center rounded-lg text-xs font-semibold transition",
+        active
+          ? "bg-ink text-white"
+          : "text-ink-soft hover:bg-cream hover:text-ink disabled:opacity-35"
+      )}
+    >
+      {children}
+    </button>
+  );
 }
 
 export function RichTextEditor({
   value,
   onChange,
   placeholder = "Tulis isi berita atau artikel di sini...",
+  onUploadingChange,
+  onError,
 }: RichTextEditorProps) {
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const [uploadingInline, setUploadingInline] = useState(false);
+
+  async function insertImageFile(file: File, targetEditor: Editor | null) {
+    if (!targetEditor) return;
+    setUploadingInline(true);
+    onUploadingChange?.(true);
+    try {
+      const url = await uploadAdminImage(file, { maxDimension: 1600 });
+      targetEditor
+        .chain()
+        .focus()
+        .insertContent({
+          type: "image",
+          attrs: { src: url, alt: file.name.replace(/\.[^.]+$/, "") },
+        })
+        .run();
+    } catch (err) {
+      onError?.(err instanceof Error ? err.message : "Gagal mengunggah foto.");
+    } finally {
+      setUploadingInline(false);
+      onUploadingChange?.(false);
+    }
+  }
+
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -48,6 +134,7 @@ export function RichTextEditor({
           target: "_blank",
         },
       }),
+      ArticleImageExtension,
       Placeholder.configure({
         placeholder,
       }),
@@ -57,6 +144,30 @@ export function RichTextEditor({
       attributes: {
         class:
           "article-prose min-h-[240px] max-h-[420px] overflow-y-auto px-4 py-3.5 text-sm text-ink outline-none",
+      },
+      handleDrop(_view, event) {
+        const file = event.dataTransfer?.files?.[0];
+        if (file && file.type.startsWith("image/")) {
+          event.preventDefault();
+          void insertImageFile(file, editor);
+          return true;
+        }
+        return false;
+      },
+      handlePaste(_view, event) {
+        const items = event.clipboardData?.items;
+        if (!items) return false;
+        for (const item of Array.from(items)) {
+          if (item.type.startsWith("image/")) {
+            const file = item.getAsFile();
+            if (file) {
+              event.preventDefault();
+              void insertImageFile(file, editor);
+              return true;
+            }
+          }
+        }
+        return false;
       },
     },
     onUpdate({ editor: current }) {
@@ -83,35 +194,6 @@ export function RichTextEditor({
     }
     editor.chain().focus().extendMarkRange("link").setLink({ href: url.trim() }).run();
   }
-
-  const ToolbarBtn = ({
-    active,
-    disabled,
-    onClick,
-    title,
-    children,
-  }: {
-    active?: boolean;
-    disabled?: boolean;
-    onClick: () => void;
-    title: string;
-    children: React.ReactNode;
-  }) => (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      title={title}
-      className={cn(
-        "grid h-8 w-8 place-items-center rounded-lg text-xs font-semibold transition",
-        active
-          ? "bg-ink text-white"
-          : "text-ink-soft hover:bg-cream hover:text-ink disabled:opacity-35"
-      )}
-    >
-      {children}
-    </button>
-  );
 
   return (
     <div className="overflow-hidden rounded-2xl border-[1.5px] border-ink/15 bg-white focus-within:border-blue focus-within:ring-2 focus-within:ring-blue/20">
@@ -206,6 +288,29 @@ export function RichTextEditor({
             <Unlink className="h-4 w-4" />
           </ToolbarBtn>
         )}
+
+        <input
+          ref={imageInputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) void insertImageFile(file, editor);
+            if (imageInputRef.current) imageInputRef.current.value = "";
+          }}
+          className="hidden"
+        />
+        <ToolbarBtn
+          disabled={uploadingInline}
+          onClick={() => imageInputRef.current?.click()}
+          title="Sisipkan Foto ke Isi Berita"
+        >
+          {uploadingInline ? (
+            <Loader2 className="h-4 w-4 animate-spin text-blue" />
+          ) : (
+            <ImagePlus className="h-4 w-4" />
+          )}
+        </ToolbarBtn>
 
         <div className="ml-auto flex items-center gap-0.5">
           <ToolbarBtn

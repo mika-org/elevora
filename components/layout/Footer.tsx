@@ -15,7 +15,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-10 sm:grid-cols-[1.6fr_1fr_1fr]">
           <div>
-            <Logo />
+            <Logo variant="stacked" />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
               Bantu bisnismu naik level lewat web, aplikasi, dan otomasi.
             </p>

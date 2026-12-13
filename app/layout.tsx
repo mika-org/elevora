@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { DeferredScripts } from "@/components/shared/DeferredScripts";
+import { getBrandingContent } from "@/lib/landing-db";
 
 const GTM_ID = "GTM-NKC86WXM";
 
@@ -63,9 +64,9 @@ export const metadata: Metadata = {
     siteName: "Elevore",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: "/logo.png",
+        width: 1080,
+        height: 1080,
         alt: "Elevore - Digital Business Solutions",
       },
     ],
@@ -75,7 +76,7 @@ export const metadata: Metadata = {
     title: "Elevore - Digital Business Solutions",
     description:
       "Elevore bantu bisnis maupun UMKM kamu naik level lewat website, aplikasi & automasi custom. Ngobrol dulu aja soal bisnismu, urusan digitalisasi kami yang akan urus",
-    images: ["/og-image.png"],
+    images: ["/logo.png"],
   },
   robots: {
     index: true,
@@ -91,11 +92,12 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const branding = await getBrandingContent();
   // Inject structured JSON-LD schema markup
   const jsonLd = {
     "@context": "https://schema.org",
@@ -105,8 +107,8 @@ export default function RootLayout({
         "@id": "https://elevore.web.id/#organization",
         "name": "Elevore",
         "url": "https://elevore.web.id",
-        "logo": "https://elevore.web.id/og-image.png",
-        "image": "https://elevore.web.id/og-image.png",
+        "logo": "https://elevore.web.id/logo.png",
+        "image": "https://elevore.web.id/logo.png",
         "description":
           "Elevore membantu UMKM dan bisnis naik level lewat website, aplikasi, dan otomasi custom.",
         "telephone": "085724244474",
@@ -189,7 +191,7 @@ export default function RootLayout({
           />
         </noscript>
         <DeferredScripts />
-        <Providers>
+        <Providers initialBranding={branding}>
           <SiteChrome>{children}</SiteChrome>
         </Providers>
       </body>

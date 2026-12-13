@@ -1,15 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowDown,
   ArrowUp,
+  Image as ImageIcon,
   Loader2,
   Plus,
   RotateCcw,
   Save,
   Trash2,
+  Upload,
 } from "lucide-react";
+import { useBranding } from "@/app/providers";
+import { Logo } from "@/components/shared/Logo";
+import { uploadAdminImage } from "@/lib/client-upload";
 import {
   BRAND_COLOR_OPTIONS,
   DEFAULT_LANDING_CONTENT,
@@ -26,6 +32,7 @@ interface LandingContentSectionProps {
 }
 
 const SECTION_TABS: { key: LandingSectionKey; label: string }[] = [
+  { key: "branding", label: "Logo & Branding" },
   { key: "portfolio", label: "Portofolio kami" },
   { key: "services", label: "Yang bisa kami buat" },
   { key: "howItWorks", label: "Cara kerjanya gampang" },
@@ -57,10 +64,59 @@ export function LandingContentSection({
   initialContent,
   onToast,
 }: LandingContentSectionProps) {
+  const router = useRouter();
+  const { setBranding } = useBranding();
   const [content, setContent] = useState<LandingContent>(initialContent);
-  const [activeKey, setActiveKey] = useState<LandingSectionKey>("portfolio");
+  const [activeKey, setActiveKey] = useState<LandingSectionKey>("branding");
   const [saving, setSaving] = useState(false);
+  const [uploadingBrandLogo, setUploadingBrandLogo] = useState(false);
+  const [uploadingPortfolioIdx, setUploadingPortfolioIdx] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  async function handleBrandLogoUpload(file: File) {
+    setError(null);
+    setUploadingBrandLogo(true);
+    try {
+      const url = await uploadAdminImage(file, {
+        maxDimension: 1200,
+        trimTransparent: true,
+        preservePng: true,
+      });
+      setContent((prev) => ({
+        ...prev,
+        branding: { ...prev.branding, logoUrl: url },
+      }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengunggah logo.");
+    } finally {
+      setUploadingBrandLogo(false);
+    }
+  }
+
+  async function handlePortfolioLogoUpload(idx: number, file: File) {
+    setError(null);
+    setUploadingPortfolioIdx(idx);
+    try {
+      const url = await uploadAdminImage(file, {
+        maxDimension: 512,
+        trimTransparent: true,
+        preservePng: true,
+      });
+      setContent((prev) => ({
+        ...prev,
+        portfolio: {
+          ...prev.portfolio,
+          items: prev.portfolio.items.map((it, i) =>
+            i === idx ? { ...it, logo: url } : it
+          ),
+        },
+      }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengunggah logo klien.");
+    } finally {
+      setUploadingPortfolioIdx(null);
+    }
+  }
 
   async function saveSection(key: LandingSectionKey) {
     setError(null);
@@ -75,8 +131,12 @@ export function LandingContentSection({
       if (!res.ok) {
         setError(json.error || "Gagal menyimpan perubahan.");
       } else {
+        if (key === "branding" && json.data) {
+          setBranding(json.data);
+        }
         const label = SECTION_TABS.find((t) => t.key === key)?.label ?? key;
         onToast(`Section "${label}" berhasil disimpan & langsung tayang di website.`);
+        router.refresh();
       }
     } catch {
       setError("Tidak dapat terhubung ke server.");
@@ -145,7 +205,7 @@ export function LandingContentSection({
             </button>
             <button
               type="button"
-              disabled={saving}
+              disabled={saving || uploadingBrandLogo || uploadingPortfolioIdx !== null}
               onClick={() => saveSection(activeKey)}
               className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-blue px-4 text-xs font-semibold text-white shadow-[0_6px_16px_-6px_rgba(30,121,238,0.75)] transition hover:bg-[#1468d6] disabled:opacity-60"
             >
@@ -158,6 +218,159 @@ export function LandingContentSection({
             </button>
           </div>
         </div>
+
+        {/* 0. LOGO & BRANDING */}
+        {activeKey === "branding" && (
+          <div className="space-y-6">
+            <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-ink">
+                    Upload Logo Website
+                  </label>
+                  <p className="mt-0.5 text-[11px] text-ink-soft">
+                    Mendukung PNG transparan, SVG, WebP, atau JPG. Setelah upload, klik Simpan Perubahan di kanan atas.
+                  </p>
+                  <div
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      const file = e.dataTransfer.files?.[0];
+                      if (file && file.type.startsWith("image/")) {
+                        void handleBrandLogoUpload(file);
+                      }
+                    }}
+                    className="mt-2 rounded-2xl border-[1.5px] border-dashed border-ink/20 bg-cream/30 p-3.5"
+                  >
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <input
+                        type="text"
+                        value={content.branding.logoUrl}
+                        onChange={(e) =>
+                          setContent((prev) => ({
+                            ...prev,
+                            branding: { ...prev.branding, logoUrl: e.target.value },
+                          }))
+                        }
+                        placeholder="/logo.png atau upload file logo"
+                        className="h-10 flex-1 rounded-xl border border-ink/15 bg-white px-3.5 text-xs text-ink outline-none focus:border-blue"
+                      />
+                      <label className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-ink/15 bg-cream px-4 text-xs font-semibold text-ink transition hover:bg-yellow/40">
+                        <input
+                          type="file"
+                          accept="image/png,image/svg+xml,image/webp,image/jpeg,image/gif"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) void handleBrandLogoUpload(file);
+                            e.target.value = "";
+                          }}
+                          className="hidden"
+                        />
+                        {uploadingBrandLogo ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            Mengunggah...
+                          </>
+                        ) : (
+                          <>
+                            <Upload className="h-3.5 w-3.5" />
+                            Upload Logo Baru
+                          </>
+                        )}
+                      </label>
+                    </div>
+
+                    {content.branding.logoUrl !== "/logo.png" && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setContent((prev) => ({
+                            ...prev,
+                            branding: {
+                              ...prev.branding,
+                              logoUrl: "/logo.png",
+                              showBrandText: false,
+                            },
+                          }))
+                        }
+                        className="mt-2.5 text-xs font-semibold text-blue hover:underline"
+                      >
+                        Gunakan kembali logo bawaan (/logo.png)
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-ink">Nama Brand</label>
+                  <input
+                    type="text"
+                    value={content.branding.brandName}
+                    onChange={(e) =>
+                      setContent((prev) => ({
+                        ...prev,
+                        branding: { ...prev.branding, brandName: e.target.value },
+                      }))
+                    }
+                    placeholder="elevore"
+                    className="mt-1.5 h-10 w-full rounded-xl border border-ink/15 bg-cream/30 px-3.5 text-sm outline-none focus:border-blue focus:bg-white"
+                  />
+                </div>
+
+                {content.branding.logoUrl !== "/logo.png" && (
+                  <label className="flex cursor-pointer items-center gap-2.5 rounded-2xl border border-ink/10 bg-cream/40 px-4 py-3">
+                    <input
+                      type="checkbox"
+                      checked={content.branding.showBrandText}
+                      onChange={(e) =>
+                        setContent((prev) => ({
+                          ...prev,
+                          branding: {
+                            ...prev.branding,
+                            showBrandText: e.target.checked,
+                          },
+                        }))
+                      }
+                      className="h-4 w-4 rounded accent-blue"
+                    />
+                    <span className="text-xs font-semibold text-ink">
+                      Tampilkan teks nama brand di samping gambar logo (aktifkan jika logo hanya berupa ikon tanpa tulisan)
+                    </span>
+                  </label>
+                )}
+              </div>
+
+              {/* Live Preview */}
+              <div className="space-y-3 rounded-2xl border border-ink/10 bg-cream/50 p-4">
+                <p className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                  <ImageIcon className="h-4 w-4 text-blue" />
+                  Preview Tampilan Logo
+                </p>
+
+                <div className="rounded-2xl border border-ink/10 bg-cream p-4">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-soft">
+                    Navbar &amp; Header
+                  </span>
+                  <div className="mt-2.5 flex items-center justify-between">
+                    <Logo href="#" brandingOverride={content.branding} />
+                    <span className="rounded-lg bg-blue px-3 py-1.5 text-[11px] font-medium text-white">
+                      Ngobrol Yuk
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-ink/10 bg-cream p-4">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-ink-soft">
+                    Footer Landing Page
+                  </span>
+                  <div className="mt-2.5">
+                    <Logo href="#" variant="stacked" brandingOverride={content.branding} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 1. PORTOFOLIO KAMI */}
         {activeKey === "portfolio" && (
@@ -245,6 +458,82 @@ export function LandingContentSection({
                           }))
                         }
                       />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[11px] font-semibold text-ink-soft">
+                        Logo Klien (Opsional — jika kosong otomatis memakai inisial nama)
+                      </label>
+                      <div className="mt-1 flex flex-wrap items-center gap-2">
+                        {item.logo && (
+                          <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-ink/10 bg-white p-1">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={item.logo}
+                              alt={item.name}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                        )}
+                        <input
+                          type="text"
+                          value={item.logo ?? ""}
+                          onChange={(e) =>
+                            setContent((prev) => ({
+                              ...prev,
+                              portfolio: {
+                                ...prev.portfolio,
+                                items: prev.portfolio.items.map((it, i) =>
+                                  i === idx ? { ...it, logo: e.target.value || null } : it
+                                ),
+                              },
+                            }))
+                          }
+                          placeholder="Upload logo klien di samping atau kosongkan"
+                          className="h-9 min-w-[180px] flex-1 rounded-lg border border-ink/15 bg-white px-3 text-xs outline-none focus:border-blue"
+                        />
+                        <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-ink/15 bg-white px-3 text-xs font-semibold text-ink transition hover:bg-yellow/40">
+                          <input
+                            type="file"
+                            accept="image/png,image/svg+xml,image/webp,image/jpeg,image/gif"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) void handlePortfolioLogoUpload(idx, file);
+                              e.target.value = "";
+                            }}
+                            className="hidden"
+                          />
+                          {uploadingPortfolioIdx === idx ? (
+                            <>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              Upload...
+                            </>
+                          ) : (
+                            <>
+                              <Upload className="h-3.5 w-3.5" />
+                              Upload Logo
+                            </>
+                          )}
+                        </label>
+                        {item.logo && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setContent((prev) => ({
+                                ...prev,
+                                portfolio: {
+                                  ...prev.portfolio,
+                                  items: prev.portfolio.items.map((it, i) =>
+                                    i === idx ? { ...it, logo: null } : it
+                                  ),
+                                },
+                              }))
+                            }
+                            className="h-9 rounded-lg border border-coral/30 bg-white px-2.5 text-xs font-semibold text-coral hover:bg-peach"
+                          >
+                            Hapus
+                          </button>
+                        )}
+                      </div>
                     </div>
                     <div className="sm:col-span-2">
                       <label className="block text-[11px] font-semibold text-ink-soft">

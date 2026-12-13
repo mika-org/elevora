@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { X, Upload, Loader2, Image as ImageIcon } from "lucide-react";
+import { X, Upload, Loader2, CheckCircle2 } from "lucide-react";
 import {
   CATEGORIES,
   type Article,
@@ -9,6 +9,7 @@ import {
   type CategoryKey,
 } from "@/lib/articles";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
+import { uploadAdminImage } from "@/lib/client-upload";
 import { cn } from "@/lib/utils";
 
 interface ArticleEditorModalProps {
@@ -77,10 +78,13 @@ export function ArticleEditorModal({
     blocksToInitialHtml(article?.body)
   );
 
-  const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
+  const [uploadingInline, setUploadingInline] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const anyUploading = uploadingCover || uploadingInline;
 
   function handleTitleChange(val: string) {
     setTitle(val);
@@ -89,45 +93,45 @@ export function ArticleEditorModal({
     }
   }
 
+  async function uploadCoverFile(file: File) {
+    setError(null);
+    setUploadingCover(true);
+
+    try {
+      const url = await uploadAdminImage(file, { maxDimension: 1600 });
+      setCoverImage(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengunggah foto berita.");
+    } finally {
+      setUploadingCover(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }
+
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    setError(null);
-    setUploadingImage(true);
-
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(data.error || "Gagal mengunggah gambar.");
-      } else if (data.url) {
-        setCoverImage(data.url);
-      }
-    } catch {
-      setError("Gagal mengunggah gambar ke server.");
-    } finally {
-      setUploadingImage(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
-    }
+    await uploadCoverFile(file);
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
 
+    if (anyUploading) {
+      setError("Mohon tunggu hingga proses upload foto selesai.");
+      return;
+    }
+
     const plainText = htmlContent.replace(/<[^>]+>/g, "").trim();
+    const hasInlineImage = /<img\b[^>]*\bsrc\s*=/i.test(htmlContent);
 
     if (!title.trim() || !excerpt.trim()) {
       setError("Judul dan ringkasan wajib diisi.");
       return;
     }
 
-    if (!plainText) {
+    if (!plainText && !hasInlineImage) {
       setError("Isi berita tidak boleh kosong.");
       return;
     }
@@ -182,7 +186,7 @@ export function ArticleEditorModal({
               {isEdit ? "Edit Berita" : "Upload Berita Baru"}
             </h2>
             <p className="text-xs text-ink-soft">
-              Berita yang diterbitkan akan langsung tampil di halaman /artikel.
+              Berita beserta fotonya disimpan langsung ke database &amp; tampil di halaman /artikel.
             </p>
           </div>
           <button
@@ -303,71 +307,88 @@ export function ArticleEditorModal({
             />
           </div>
 
-          {/* Gambar Cover */}
+          {/* Foto / Gambar Cover */}
           <div>
             <label className="block text-xs font-semibold text-ink">
-              Gambar Cover (Opsional)
+              Foto Berita / Gambar Cover
             </label>
-            <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
-              <input
-                type="text"
-                value={coverImage}
-                onChange={(e) => setCoverImage(e.target.value)}
-                placeholder="https://... atau upload file di samping"
-                className="h-10 flex-1 rounded-xl border-[1.5px] border-ink/15 bg-cream/30 px-3.5 text-xs text-ink outline-none focus:border-blue focus:bg-white"
-              />
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
-                onChange={handleFileUpload}
-                className="hidden"
-              />
-              <button
-                type="button"
-                disabled={uploadingImage}
-                onClick={() => fileInputRef.current?.click()}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-ink/15 bg-cream px-4 text-xs font-semibold text-ink transition hover:bg-yellow/40 disabled:opacity-60"
-              >
-                {uploadingImage ? (
-                  <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    Mengunggah...
-                  </>
-                ) : (
-                  <>
-                    <Upload className="h-3.5 w-3.5" />
-                    Upload Gambar
-                  </>
-                )}
-              </button>
-              {coverImage && (
+            <div
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                const file = e.dataTransfer.files?.[0];
+                if (file && file.type.startsWith("image/")) {
+                  void uploadCoverFile(file);
+                }
+              }}
+              className="mt-1.5 rounded-2xl border-[1.5px] border-dashed border-ink/20 bg-cream/30 p-3"
+            >
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <input
+                  type="text"
+                  value={coverImage}
+                  onChange={(e) => setCoverImage(e.target.value)}
+                  placeholder="Upload foto di samping atau tempel URL gambar (https://...)"
+                  className="h-10 flex-1 rounded-xl border-[1.5px] border-ink/15 bg-white px-3.5 text-xs text-ink outline-none focus:border-blue"
+                />
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                />
                 <button
                   type="button"
-                  onClick={() => setCoverImage("")}
-                  className="inline-flex h-10 items-center justify-center rounded-xl border-[1.5px] border-coral/30 px-3 text-xs font-semibold text-coral transition hover:bg-peach"
+                  disabled={uploadingCover}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-ink/15 bg-cream px-4 text-xs font-semibold text-ink transition hover:bg-yellow/40 disabled:opacity-60"
                 >
-                  Hapus
+                  {uploadingCover ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      Mengunggah...
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="h-3.5 w-3.5" />
+                      {coverImage ? "Ganti Foto" : "Upload Foto"}
+                    </>
+                  )}
                 </button>
+                {coverImage && (
+                  <button
+                    type="button"
+                    onClick={() => setCoverImage("")}
+                    className="inline-flex h-10 items-center justify-center rounded-xl border-[1.5px] border-coral/30 bg-white px-3 text-xs font-semibold text-coral transition hover:bg-peach"
+                  >
+                    Hapus
+                  </button>
+                )}
+              </div>
+
+              {coverImage ? (
+                <div className="mt-3 flex items-center gap-3 rounded-2xl border border-teal/30 bg-mint/40 p-2.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={coverImage}
+                    alt="Preview foto berita"
+                    className="h-16 w-28 rounded-xl bg-white object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-1 text-xs font-semibold text-ink">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-teal" />
+                      Foto Berita Siap Disimpan
+                    </p>
+                    <p className="truncate font-mono text-[11px] text-ink-soft">{coverImage}</p>
+                  </div>
+                </div>
+              ) : (
+                <p className="mt-2 text-[11px] text-ink-soft">
+                  Tarik &amp; lepas file foto ke area ini atau klik tombol Upload Foto (JPG, PNG, WebP, GIF).
+                </p>
               )}
             </div>
-            {coverImage && (
-              <div className="mt-3 flex items-center gap-3 rounded-2xl border border-ink/10 bg-cream/50 p-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={coverImage}
-                  alt="Preview cover"
-                  className="h-16 w-28 rounded-xl object-cover"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-1 text-xs font-semibold text-ink">
-                    <ImageIcon className="h-3.5 w-3.5 text-blue" />
-                    Preview Gambar Cover
-                  </p>
-                  <p className="truncate text-[11px] text-ink-soft">{coverImage}</p>
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Rich Text Editor */}
@@ -375,7 +396,12 @@ export function ArticleEditorModal({
             <label className="mb-1.5 block text-xs font-semibold text-ink">
               Isi Konten Berita *
             </label>
-            <RichTextEditor value={htmlContent} onChange={setHtmlContent} />
+            <RichTextEditor
+              value={htmlContent}
+              onChange={setHtmlContent}
+              onUploadingChange={setUploadingInline}
+              onError={setError}
+            />
           </div>
 
           <div className="flex items-center justify-end gap-3 border-t border-ink/10 pt-4">
@@ -388,10 +414,15 @@ export function ArticleEditorModal({
             </button>
             <button
               type="submit"
-              disabled={saving}
+              disabled={saving || anyUploading}
               className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue px-5 text-xs font-semibold text-white shadow-[0_6px_16px_-6px_rgba(30,121,238,0.75)] transition hover:bg-[#1468d6] disabled:opacity-60"
             >
-              {saving ? (
+              {anyUploading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Mengunggah Foto...
+                </>
+              ) : saving ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Menyimpan...

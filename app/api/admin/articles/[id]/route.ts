@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import {
+  ensureArticlesSchema,
   isValidCategory,
   mapRowToArticle,
   sanitizeBlocks,
@@ -56,6 +57,8 @@ export async function PUT(request: Request, context: RouteContext) {
     if (!Number.isInteger(numericId) || numericId <= 0) {
       return NextResponse.json({ error: "ID berita tidak valid." }, { status: 400 });
     }
+
+    await ensureArticlesSchema();
 
     const existingRes = await query<{ slug: string }>("SELECT slug FROM articles WHERE id = $1", [
       numericId,

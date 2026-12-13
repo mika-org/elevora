@@ -25,7 +25,11 @@ export async function PUT(request: Request, context: RouteContext) {
     }
 
     const saved = await upsertLandingSection(key, payload.data);
-    revalidatePath("/");
+    if (key === "branding") {
+      revalidatePath("/", "layout");
+    } else {
+      revalidatePath("/");
+    }
 
     return NextResponse.json({ key, data: saved });
   } catch (error) {

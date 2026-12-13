@@ -58,10 +58,19 @@ export function Portfolio({
               >
                 <motion.span
                   layout="position"
-                  className="grid h-12 w-12 place-items-center rounded-xl bg-white text-xs font-bold text-ink"
+                  className="grid h-12 w-12 place-items-center overflow-hidden rounded-xl bg-white p-1.5 text-xs font-bold text-ink"
                   aria-hidden
                 >
-                  {initials(c.name) || "EL"}
+                  {c.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={c.logo}
+                      alt={c.name}
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    initials(c.name) || "EL"
+                  )}
                 </motion.span>
                 <motion.span layout="position" className="mt-auto pt-6 text-lg font-bold">
                   {c.name}

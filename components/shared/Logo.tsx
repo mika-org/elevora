@@ -1,35 +1,100 @@
+"use client";
+
 import Link from "next/link";
+import { useBranding } from "@/app/providers";
+import type { BrandingContent } from "@/lib/landing-content";
 import { cn } from "@/lib/utils";
 
-/** Elevore mark: a sparkle above five rising colored stripes. */
+/** Elevore mark cropped directly from /logo.png (1080x1080). */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 212 234"
-      fill="none"
+      viewBox="370 198 340 372"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       className={className}
     >
-      <path d="M105 3Q108 22 127 27Q108 32 105 51Q102 32 83 27Q102 22 105 3Z" fill="#FDBE3B" />
-      <path d="M2 183Q30 170 56 152Q40 185 28 215L2 215Z" fill="#55BDB5" />
-      <path d="M67 115L87 103L87 135Q78 195 62 231L20 231Q50 185 67 115Z" fill="#1E79EE" />
-      <path d="M98 81L117 63L117 165Q120 205 128 231L80 231Q92 205 96 165Z" fill="#7B47CB" />
-      <path d="M126 107L146 120Q162 185 194 231L150 231Q134 195 126 135Z" fill="#FF6B6B" />
-      <path d="M158 152Q184 170 210 183L210 215L184 215Q172 185 158 152Z" fill="#FDBE3B" />
+      <image href="/logo.png" width="1080" height="1080" />
     </svg>
   );
 }
 
-export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
+export function Logo({
+  className,
+  href = "/",
+  variant = "horizontal",
+  brandingOverride,
+}: {
+  className?: string;
+  href?: string;
+  variant?: "horizontal" | "stacked";
+  brandingOverride?: BrandingContent;
+}) {
+  const { branding: contextBranding } = useBranding();
+  const activeBranding = brandingOverride ?? contextBranding;
+
+  const logoUrl = activeBranding?.logoUrl?.trim() || "/logo.png";
+  const brandName = activeBranding?.brandName?.trim() || "elevore";
+  const showBrandText = Boolean(activeBranding?.showBrandText);
+  const isDefaultLogo = logoUrl === "/logo.png";
+  const isDefaultName = brandName.toLowerCase() === "elevore";
+
   return (
     <Link
       href={href}
-      aria-label="Elevore — beranda"
-      className={cn("inline-flex items-center gap-2", className)}
+      aria-label={`${brandName} — beranda`}
+      className={cn("inline-flex items-center gap-2.5", className)}
     >
-      <LogoMark className="h-8 w-8" />
-      <span className="text-xl font-medium tracking-tight text-ink">elevore</span>
+      {isDefaultLogo ? (
+        variant === "stacked" && isDefaultName ? (
+          <svg
+            viewBox="160 198 760 668"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label={brandName}
+            className="h-20 w-auto shrink-0"
+          >
+            <image href="/logo.png" width="1080" height="1080" />
+          </svg>
+        ) : (
+          <>
+            <LogoMark className="h-9 w-auto shrink-0" />
+            {isDefaultName ? (
+              <svg
+                viewBox="162 598 756 266"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="h-7 w-auto shrink-0 sm:h-8"
+              >
+                <image href="/logo.png" width="1080" height="1080" />
+              </svg>
+            ) : (
+              <span className="text-xl font-semibold tracking-tight text-ink">
+                {brandName}
+              </span>
+            )}
+          </>
+        )
+      ) : (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logoUrl}
+            alt={brandName}
+            className={cn(
+              "w-auto shrink-0 object-contain",
+              variant === "stacked"
+                ? "h-16 max-w-[220px]"
+                : "h-9 max-w-[180px] sm:h-10 sm:max-w-[200px]"
+            )}
+          />
+          {showBrandText && brandName && (
+            <span className="text-xl font-semibold tracking-tight text-ink">
+              {brandName}
+            </span>
+          )}
+        </>
+      )}
     </Link>
   );
 }

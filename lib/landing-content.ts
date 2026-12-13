@@ -8,6 +8,12 @@ export type ServiceIllustrationKey =
   | "dashboard"
   | "automation";
 
+export interface BrandingContent {
+  logoUrl: string;
+  brandName: string;
+  showBrandText: boolean;
+}
+
 export interface ServiceItem {
   title: string;
   desc: string;
@@ -37,6 +43,7 @@ export interface HowItWorksContent {
 export interface PortfolioItem {
   name: string;
   color: BrandColor;
+  logo?: string | null;
   problem: string;
   solution: string;
   result: string;
@@ -84,6 +91,7 @@ export interface FaqContent {
 }
 
 export interface LandingContent {
+  branding: BrandingContent;
   services: ServicesContent;
   howItWorks: HowItWorksContent;
   portfolio: PortfolioContent;
@@ -96,6 +104,7 @@ export interface LandingContent {
 export type LandingSectionKey = keyof LandingContent;
 
 export const LANDING_SECTION_KEYS: LandingSectionKey[] = [
+  "branding",
   "services",
   "howItWorks",
   "portfolio",
@@ -119,6 +128,11 @@ export function getColorMeta(color: string) {
 }
 
 export const DEFAULT_LANDING_CONTENT: LandingContent = {
+  branding: {
+    logoUrl: "/logo.png",
+    brandName: "elevore",
+    showBrandText: false,
+  },
   services: {
     items: [
       {

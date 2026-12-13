@@ -163,7 +163,7 @@ export function AdminDashboard({
 
   const navItems: { key: AdminTab; label: string; icon: typeof Newspaper; badge?: number }[] = [
     { key: "berita", label: "Berita & Artikel", icon: Newspaper, badge: stats.total },
-    { key: "landing", label: "Konten Website", icon: LayoutTemplate, badge: 7 },
+    { key: "landing", label: "Konten Website", icon: LayoutTemplate, badge: 8 },
     { key: "users", label: "Manajemen User", icon: Users, badge: users.length },
     { key: "pengaturan", label: "Pengaturan", icon: Settings },
   ];
@@ -176,7 +176,7 @@ export function AdminDashboard({
     landing: {
       title: "Konten Website",
       subtitle:
-        "Edit Portofolio, Layanan, Cara Kerja, Kenapa Elevore, Harga, Testimoni, dan FAQ.",
+        "Edit Logo Website, Portofolio, Layanan, Cara Kerja, Kenapa Elevore, Harga, Testimoni, dan FAQ.",
     },
     users: {
       title: "Manajemen User",
@@ -184,7 +184,7 @@ export function AdminDashboard({
     },
     pengaturan: {
       title: "Pengaturan",
-      subtitle: "Atur profil akun dan keamanan password Anda.",
+      subtitle: "Atur logo website, profil akun, dan keamanan password Anda.",
     },
   };
 

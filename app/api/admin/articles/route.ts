@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import {
+  ensureArticlesSchema,
   getAllAdminArticles,
   isValidCategory,
   mapRowToArticle,
@@ -66,6 +67,8 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
+    await ensureArticlesSchema();
 
     const baseSlug = slugify(rawSlug || title) || `berita-${Date.now()}`;
     let finalSlug = baseSlug;
